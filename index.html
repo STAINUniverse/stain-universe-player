@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ST@iN Universe Player</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #090b12;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.player {
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    text-align: center;
+}
+.cover {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#242044,#101827,#35204a);
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    box-shadow: 0 15px 50px #0009;
+}
+h1 { font-size: 22px; margin: 25px 0 5px; }
+.artist { color: #a5a5b5; }
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 28px 0;
+}
+button {
+    border: 0;
+    color: white;
+    background: #25243a;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    cursor: pointer;
+}
+button.play {
+    width: 70px;
+    height: 70px;
+    background: #7654e8;
+    font-size: 28px;
+}
+.track-list { text-align: left; margin-top: 30px; }
+.track {
+    padding: 14px;
+    border-bottom: 1px solid #292938;
+    color: #ddd;
+}
+.track.active { color: #a78bfa; }
+.note { color: #888; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="player">
+    <div class="cover">ST@iN<br>UNIVERSE</div>
+    <h1 id="title">ST@iN Universe</h1>
+    <div class="artist" id="artist">Музыкальный плеер</div>
+
+    <div class="controls">
+        <button onclick="previousTrack()">⏮</button>
+        <button class="play" onclick="togglePlay()" id="play">▶</button>
+        <button onclick="nextTrack()">⏭</button>
+    </div>
+
+    <div class="track-list" id="playlist"></div>
+    <div class="note">ST@iN Universe Player</div>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const tracks = [];
+let current = 0;
+let playing = false;
+
+function render() {
+    document.getElementById("playlist").innerHTML =
+        tracks.map((track, i) =>
+            `<div class="track ${i === current ? "active" : ""}"
+            onclick="selectTrack(${i})">${track.title}</div>`
+        ).join("");
+}
+
+function selectTrack(i) {
+    if (!tracks.length) return;
+    current = i;
+    const audio = document.getElementById("audio");
+    audio.src = tracks[current].url;
+    audio.play();
+    playing = true;
+    update();
+}
+
+function update() {
+    if (!tracks.length) return;
+    document.getElementById("title").textContent = tracks[current].title;
+    document.getElementById("artist").textContent = tracks[current].artist;
+    document.getElementById("play").textContent = playing ? "Ⅱ" : "▶";
+    render();
+}
+
+function togglePlay() {
+    const audio = document.getElementById("audio");
+    if (!tracks.length) return;
+    if (playing) {
+        audio.pause();
+        playing = false;
+    } else {
+        if (!audio.src) audio.src = tracks[current].url;
+        audio.play();
+        playing = true;
+    }
+    update();
+}
+
+function nextTrack() {
+    if (!tracks.length) return;
+    selectTrack((current + 1) % tracks.length);
+}
+
+function previousTrack() {
+    if (!tracks.length) return;
+    selectTrack((current - 1 + tracks.length) % tracks.length);
+}
+
+document.getElementById("audio").addEventListener("ended", nextTrack);
+render();
+</script>
+</body>
+</html>
