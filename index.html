@@ -530,7 +530,7 @@ function updateProgress() {
 
 
 function render() {
-function filterArtist(artist) {
+window.filterArtist = function(artist) {
     selectedArtist = artist;
 
     document.querySelectorAll(".artist-tab").forEach(button => {
