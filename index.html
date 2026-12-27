@@ -409,9 +409,8 @@ button:active {
 
 <audio id="audio" preload="metadata"></audio>
 
+
 <script>
-
-
 const tracks = [
     {
         title: "Новый рингтон",
@@ -490,14 +489,20 @@ const tracks = [
     }
 ];
 
-
-let current = 0;
 let selectedArtist = "ST@iN";
+let current = tracks.findIndex(track => track.artist === selectedArtist);
 let playing = false;
 
 const audio = document.getElementById("audio");
 const progress = document.getElementById("progress");
 const volume = document.getElementById("volume");
+
+function getVisibleIndexes() {
+    return tracks
+        .map((track, index) => ({ track, index }))
+        .filter(item => item.track.artist === selectedArtist)
+        .map(item => item.index);
+}
 
 function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -518,7 +523,6 @@ function updateProgress() {
     if (!audio.duration) return;
 
     const value = (audio.currentTime / audio.duration) * 100;
-
     progress.value = value;
 
     document.getElementById("currentTime").textContent =
@@ -528,8 +532,59 @@ function updateProgress() {
         formatTime(audio.duration);
 }
 
-
 function render() {
+    const list = document.getElementById("playlist");
+    list.replaceChildren();
+
+    const visibleIndexes = getVisibleIndexes();
+
+    if (!visibleIndexes.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "У этого исполнителя скоро появится музыка.";
+        list.appendChild(empty);
+        return;
+    }
+
+    visibleIndexes.forEach(index => {
+        const track = tracks[index];
+
+        const item = document.createElement("div");
+        item.className = "track" + (index === current ? " active" : "");
+
+        const name = document.createElement("span");
+        name.className = "track-name";
+        name.textContent = track.title;
+
+        const status = document.createElement("span");
+        status.className = "track-status";
+        status.textContent = index === current && playing ? "▶" : "";
+
+        item.appendChild(name);
+        item.appendChild(status);
+
+        item.addEventListener("click", () => selectTrack(index));
+
+        list.appendChild(item);
+    });
+}
+
+function update() {
+    if (tracks[current]) {
+        document.getElementById("title").textContent =
+            tracks[current].title;
+
+        document.getElementById("artist").textContent =
+            tracks[current].artist;
+    } else {
+        document.getElementById("title").textContent = selectedArtist;
+        document.getElementById("artist").textContent = "Скоро";
+    }
+
+    updatePlayIcon();
+    render();
+}
+
 window.filterArtist = function(artist) {
     selectedArtist = artist;
 
@@ -540,64 +595,27 @@ window.filterArtist = function(artist) {
         );
     });
 
-    render();
-};
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
 
-function render() {
-    const list = document.getElementById("playlist");
-    list.replaceChildren();
+    playing = false;
 
-    const visibleTracks = tracks
-        .map((track, index) => ({ ...track, originalIndex: index }))
-        .filter(track => !selectedArtist || track.artist === selectedArtist);
+    const visibleIndexes = getVisibleIndexes();
 
-    if (!visibleTracks.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "У этого исполнителя скоро появится музыка.";
-        list.appendChild(empty);
-        return;
+    if (visibleIndexes.length) {
+        current = visibleIndexes[0];
     }
 
-    visibleTracks.forEach(track => {
-        const i = track.originalIndex;
+    progress.value = 0;
+    document.getElementById("currentTime").textContent = "0:00";
+    document.getElementById("duration").textContent = "0:00";
 
-        const item = document.createElement("div");
-        item.className = "track" + (i === current ? " active" : "");
-
-        const name = document.createElement("span");
-        name.className = "track-name";
-        name.textContent = track.title;
-
-        const status = document.createElement("span");
-        status.className = "track-status";
-        status.textContent = i === current && playing ? "▶" : "";
-
-        item.appendChild(name);
-        item.appendChild(status);
-
-        item.addEventListener("click", () => selectTrack(i));
-
-        list.appendChild(item);
-    });
-}
-
-
-function update() {
-    if (!tracks.length) return;
-
-    document.getElementById("title").textContent =
-        tracks[current].title;
-
-    document.getElementById("artist").textContent =
-        tracks[current].artist;
-
-    updatePlayIcon();
-    render();
-}
+    update();
+};
 
 function selectTrack(index) {
-    if (!tracks.length) return;
+    if (!tracks[index] || tracks[index].artist !== selectedArtist) return;
 
     current = index;
     audio.src = tracks[current].url;
@@ -614,7 +632,7 @@ function selectTrack(index) {
 }
 
 function togglePlay() {
-    if (!tracks.length) return;
+    if (!getVisibleIndexes().includes(current)) return;
 
     if (playing) {
         audio.pause();
@@ -638,21 +656,31 @@ function togglePlay() {
 }
 
 function nextTrack() {
-    if (tracks.length) {
-        selectTrack((current + 1) % tracks.length);
-    }
+    const indexes = getVisibleIndexes();
+    if (!indexes.length) return;
+
+    const position = indexes.indexOf(current);
+    const nextPosition = (position + 1) % indexes.length;
+
+    selectTrack(indexes[nextPosition]);
 }
 
 function previousTrack() {
-    if (tracks.length) {
-        selectTrack((current - 1 + tracks.length) % tracks.length);
-    }
+    const indexes = getVisibleIndexes();
+    if (!indexes.length) return;
+
+    const position = indexes.indexOf(current);
+    const previousPosition =
+        (position - 1 + indexes.length) % indexes.length;
+
+    selectTrack(indexes[previousPosition]);
 }
 
 progress.addEventListener("input", () => {
     if (audio.duration) {
         audio.currentTime =
             (progress.value / 100) * audio.duration;
+
         updateProgress();
     }
 });
@@ -684,10 +712,9 @@ audio.addEventListener("pause", () => {
 
 audio.addEventListener("ended", nextTrack);
 
-render();
-updatePlayIcon();
-
+update();
 </script>
+
 
 </body>
 </html>
