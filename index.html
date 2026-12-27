@@ -281,6 +281,30 @@ button:active {
         gap: 20px;
     }
 }
+
+.artist-selector {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.artist-tab {
+    flex: 1;
+    padding: 12px 10px;
+    border: 1px solid #ffffff18;
+    border-radius: 14px;
+    background: #ffffff08;
+    color: #bdb8d3;
+    font: inherit;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.artist-tab.active {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    border-color: transparent;
+}
 </style>
 </head>
 
@@ -365,6 +389,11 @@ button:active {
         >
     </div>
 
+    <div class="artist-selector">
+    <button class="artist-tab active" onclick="filterArtist('ST@iN')">ST@iN</button>
+    <button class="artist-tab" onclick="filterArtist('Fakefeat')">Fakefeat</button>
+    <button class="artist-tab" onclick="filterArtist('37FM')">37FM</button>
+</div>
     <div class="track-list">
         <div class="list-heading">PLAYLIST</div>
         <div id="playlist">
@@ -463,6 +492,7 @@ const tracks = [
 
 
 let current = 0;
+let selectedArtist = "ST@iN";
 let playing = false;
 
 const audio = document.getElementById("audio");
@@ -498,21 +528,38 @@ function updateProgress() {
         formatTime(audio.duration);
 }
 
-function render() {
-    const list = document.getElementById("playlist");
 
+function render() {
+function filterArtist(artist) {
+    selectedArtist = artist;
+
+    document.querySelectorAll(".artist-tab").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.textContent.trim() === artist
+        );
+    });
+
+    render();
+}
+    const list = document.getElementById("playlist");
     list.replaceChildren();
 
-    if (!tracks.length) {
+    const visibleTracks = tracks
+        .map((track, index) => ({ ...track, originalIndex: index }))
+        .filter(track => !selectedArtist || track.artist === selectedArtist);
+
+    if (!visibleTracks.length) {
         const empty = document.createElement("div");
         empty.className = "empty";
-        empty.textContent =
-            "Музыкальная библиотека скоро появится здесь.";
+        empty.textContent = "У этого исполнителя скоро появится музыка.";
         list.appendChild(empty);
         return;
     }
 
-    tracks.forEach((track, i) => {
+    visibleTracks.forEach(track => {
+        const i = track.originalIndex;
+
         const item = document.createElement("div");
         item.className = "track" + (i === current ? " active" : "");
 
@@ -532,6 +579,7 @@ function render() {
         list.appendChild(item);
     });
 }
+
 
 function update() {
     if (!tracks.length) return;
