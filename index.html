@@ -1,308 +1,564 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ST@iN Universe</title>
+<meta name="theme-color" content="#080810">
+<title>ST@iN UNIVERSE</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% 5%, #30205d 0%, transparent 48%),
-        #080810;
-    color: #fff;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 24px 16px;
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #38215e 0%, transparent 48%),
+        #080810;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
 }
 
 .player {
-    width: 100%;
-    max-width: 430px;
-    padding: 28px 22px;
-    border: 1px solid #ffffff12;
-    border-radius: 28px;
-    background: linear-gradient(160deg, #171426, #0d0c16 75%);
-    box-shadow: 0 25px 80px #0009, 0 0 45px #7445e522;
+    width: 100%;
+    max-width: 460px;
+    padding: 28px 24px;
+    border: 1px solid #ffffff15;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #1b172b, #0d0c16 75%);
+    box-shadow: 0 25px 80px #0009, 0 0 45px #7445e522;
 }
 
 .brand {
-    text-align: center;
-    color: #a98aff;
-    font-size: 12px;
-    letter-spacing: 5px;
-    font-weight: bold;
-    margin-bottom: 28px;
+    text-align: center;
+    color: #b99aff;
+    font-size: 12px;
+    letter-spacing: 6px;
+    font-weight: bold;
+    margin-bottom: 28px;
 }
 
 .cover {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 50% 45%, #8054d9 0%, #38245f 28%, #171329 68%, #0c0b15 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 12px 45px #0008, 0 0 35px #8654ef35;
-    border: 1px solid #ffffff16;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 50% 40%, #9868ef 0%, #513080 30%, #211737 65%, #0c0b15 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ffffff18;
+    box-shadow: 0 12px 45px #0008, 0 0 35px #8654ef35;
+    overflow: hidden;
 }
 
 .cover-text {
-    text-align: center;
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-shadow: 0 0 25px #c5a5ff88;
+    text-align: center;
+    font-size: clamp(30px, 9vw, 46px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px #d0b5ff99;
 }
 
 .cover-text span {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 7px;
-    margin-top: 12px;
-    color: #c6b1f5;
+    display: block;
+    font-size: 11px;
+    letter-spacing: 8px;
+    margin-top: 14px;
+    color: #d3bfff;
 }
 
 .info {
-    text-align: center;
-    margin-top: 28px;
+    text-align: center;
+    margin-top: 27px;
 }
 
 h1 {
-    font-size: 21px;
-    margin: 0 0 8px;
+    font-size: 22px;
+    margin: 0 0 9px;
 }
 
 .artist {
-    color: #a69db9;
-    font-size: 14px;
+    color: #a69db9;
+    font-size: 14px;
+}
+
+.progress-section {
+    margin-top: 30px;
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    appearance: none;
+    border-radius: 10px;
+    background: #ffffff20;
+    outline: none;
+    cursor: pointer;
+    display: block;
+}
+
+.progress::-webkit-slider-thumb {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #bb9aff;
+    box-shadow: 0 0 12px #a77aff;
+}
+
+.progress::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: #bb9aff;
+    box-shadow: 0 0 12px #a77aff;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    color: #827a95;
+    font-size: 11px;
+    margin-top: 10px;
+    font-variant-numeric: tabular-nums;
 }
 
 .controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 26px 0;
 }
 
 button {
-    border: 0;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #d7c9f8;
-    background: transparent;
-    transition: .2s ease;
+    border: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d7c9f8;
+    background: transparent;
+    transition: .2s ease;
 }
 
 button:hover {
-    color: white;
-    transform: scale(1.08);
+    color: white;
+    transform: scale(1.08);
 }
 
 button:active {
-    transform: scale(.94);
+    transform: scale(.94);
 }
 
 .side {
-    width: 46px;
-    height: 46px;
+    width: 46px;
+    height: 46px;
 }
 
 .side svg {
-    width: 25px;
-    height: 25px;
+    width: 25px;
+    height: 25px;
 }
 
 .play {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    color: white;
-    background: linear-gradient(145deg, #a77aff, #7040d5);
-    box-shadow: 0 0 28px #8955ed80;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(145deg, #b18aff, #7040d5);
+    box-shadow: 0 0 28px #8955ed80;
 }
 
 .play svg {
-    width: 29px;
-    height: 29px;
+    width: 29px;
+    height: 29px;
 }
 
 .play:hover {
-    background: linear-gradient(145deg, #bb98ff, #8955ed);
+    background: linear-gradient(145deg, #c4a4ff, #8955ed);
+}
+
+.volume-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 30px;
+}
+
+.volume-section svg {
+    width: 19px;
+    height: 19px;
+    color: #a99bc7;
+}
+
+.volume {
+    width: 110px;
+    height: 4px;
+    accent-color: #a77aff;
+    cursor: pointer;
 }
 
 .track-list {
-    margin-top: 28px;
-    border-top: 1px solid #ffffff12;
-    padding-top: 18px;
+    margin-top: 20px;
+    border-top: 1px solid #ffffff15;
+    padding-top: 20px;
 }
 
 .list-heading {
-    color: #a99bc7;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
+    color: #a99bc7;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
 
 .track {
-    padding: 14px 12px;
-    border-bottom: 1px solid #ffffff0d;
-    border-radius: 10px;
-    color: #c9c4d5;
-    font-size: 14px;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #ffffff0d;
+    border-radius: 10px;
+    color: #c9c4d5;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.track:hover {
+    background: #ffffff08;
 }
 
 .track.active {
-    color: #bd9cff;
-    background: #8b5cf615;
+    color: #bd9cff;
+    background: #8b5cf615;
+}
+
+.track-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-status {
+    color: #a77aff;
+    font-size: 11px;
+}
+
+.empty {
+    color: #817990;
+    font-size: 13px;
+    padding: 15px 5px;
+    line-height: 1.6;
 }
 
 .note {
-    text-align: center;
-    color: #716b80;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 24px;
+    text-align: center;
+    color: #716b80;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 27px;
+}
+
+@media (max-width: 380px) {
+    .player {
+        padding: 23px 17px;
+    }
+
+    .controls {
+        gap: 20px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <div class="player">
-    <div class="brand">ST@iN UNIVERSE</div>
 
-    <div class="cover">
-        <div class="cover-text">
-            ST@iN
-            <span>UNIVERSE</span>
-        </div>
-    </div>
+    <div class="brand">ST@iN UNIVERSE</div>
 
-    <div class="info">
-        <h1 id="title">ST@iN Universe</h1>
-        <div class="artist" id="artist">Музыкальный плеер</div>
-    </div>
+    <div class="cover">
+        <div class="cover-text">
+            ST@iN
+            <span>UNIVERSE</span>
+        </div>
+    </div>
 
-    <div class="controls">
-        <button class="side" onclick="previousTrack()" aria-label="Предыдущий трек">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 20 9 12l10-8v16Z"/>
-                <path d="M5 19V5"/>
-            </svg>
-        </button>
+    <div class="info">
+        <h1 id="title">ST@iN Universe</h1>
+        <div class="artist" id="artist">Музыкальный плеер</div>
+    </div>
 
-        <button class="play" onclick="togglePlay()" id="play" aria-label="Воспроизвести">
-            <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon">
-                <path d="M8 5v14l11-7z"/>
-            </svg>
-        </button>
+    <div class="progress-section">
+        <input
+            type="range"
+            class="progress"
+            id="progress"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Перемотка"
+        >
 
-        <button class="side" onclick="nextTrack()" aria-label="Следующий трек">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m5 4 10 8-10 8V4Z"/>
-                <path d="M19 5v14"/>
-            </svg>
-        </button>
-    </div>
+        <div class="time">
+            <span id="currentTime">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+    </div>
 
-    <div class="track-list">
-        <div class="list-heading">PLAYLIST</div>
-        <div id="playlist">
-            <div class="track">Музыкальная библиотека будет подключена</div>
-        </div>
-    </div>
+    <div class="controls">
 
-    <div class="note">ST@iN UNIVERSE PLAYER</div>
+        <button class="side" onclick="previousTrack()" aria-label="Предыдущий трек">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 20 9 12l10-8v16Z"/>
+                <path d="M5 19V5"/>
+            </svg>
+        </button>
+
+        <button class="play" onclick="togglePlay()" aria-label="Воспроизвести">
+            <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        </button>
+
+        <button class="side" onclick="nextTrack()" aria-label="Следующий трек">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 4 10 8-10 8V4Z"/>
+                <path d="M19 5v14"/>
+            </svg>
+        </button>
+
+    </div>
+
+    <div class="volume-section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        </svg>
+
+        <input
+            type="range"
+            class="volume"
+            id="volume"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.8"
+            aria-label="Громкость"
+        >
+    </div>
+
+    <div class="track-list">
+        <div class="list-heading">PLAYLIST</div>
+        <div id="playlist">
+            <div class="empty">
+                Музыкальная библиотека скоро появится здесь.
+            </div>
+        </div>
+    </div>
+
+    <div class="note">ST@iN UNIVERSE PLAYER</div>
+
 </div>
 
-<audio id="audio"></audio>
+<audio id="audio" preload="metadata"></audio>
 
 <script>
+
 const tracks = [];
+
 let current = 0;
 let playing = false;
 
+const audio = document.getElementById("audio");
+const progress = document.getElementById("progress");
+const volume = document.getElementById("volume");
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(secs).padStart(2, "0");
+}
+
+function updatePlayIcon() {
+    document.getElementById("playIcon").innerHTML = playing
+        ? '<path d="M7 5h4v14H7zM15 5h4v14h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+}
+
+function updateProgress() {
+    if (!audio.duration) return;
+
+    const value = (audio.currentTime / audio.duration) * 100;
+
+    progress.value = value;
+
+    document.getElementById("currentTime").textContent =
+        formatTime(audio.currentTime);
+
+    document.getElementById("duration").textContent =
+        formatTime(audio.duration);
+}
+
 function render() {
-    const list = document.getElementById("playlist");
-    list.replaceChildren();
+    const list = document.getElementById("playlist");
 
-    tracks.forEach((track, i) => {
-        const item = document.createElement("div");
-        item.className = "track" + (i === current ? " active" : "");
-        item.textContent = track.title;
-        item.addEventListener("click", () => selectTrack(i));
-        list.appendChild(item);
-    });
+    list.replaceChildren();
 
-    if (!tracks.length) {
-        const item = document.createElement("div");
-        item.className = "track";
-        item.textContent = "Музыкальная библиотека будет подключена";
-        list.appendChild(item);
-    }
+    if (!tracks.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent =
+            "Музыкальная библиотека скоро появится здесь.";
+        list.appendChild(empty);
+        return;
+    }
+
+    tracks.forEach((track, i) => {
+        const item = document.createElement("div");
+        item.className = "track" + (i === current ? " active" : "");
+
+        const name = document.createElement("span");
+        name.className = "track-name";
+        name.textContent = track.title;
+
+        const status = document.createElement("span");
+        status.className = "track-status";
+        status.textContent = i === current && playing ? "▶" : "";
+
+        item.appendChild(name);
+        item.appendChild(status);
+
+        item.addEventListener("click", () => selectTrack(i));
+
+        list.appendChild(item);
+    });
 }
 
 function update() {
-    if (!tracks.length) return;
+    if (!tracks.length) return;
 
-    document.getElementById("title").textContent = tracks[current].title;
-    document.getElementById("artist").textContent = tracks[current].artist;
+    document.getElementById("title").textContent =
+        tracks[current].title;
 
-    document.getElementById("playIcon").innerHTML = playing
-        ? '<path d="M7 5h4v14H7zM15 5h4v14h-4z"/>'
-        : '<path d="M8 5v14l11-7z"/>';
+    document.getElementById("artist").textContent =
+        tracks[current].artist;
 
-    render();
+    updatePlayIcon();
+    render();
 }
 
-function selectTrack(i) {
-    if (!tracks.length) return;
+function selectTrack(index) {
+    if (!tracks.length) return;
 
-    current = i;
-    const audio = document.getElementById("audio");
-    audio.src = tracks[current].url;
-    audio.play();
-    playing = true;
-    update();
+    current = index;
+    audio.src = tracks[current].url;
+
+    audio.play()
+        .then(() => {
+            playing = true;
+            update();
+        })
+        .catch(() => {
+            playing = false;
+            update();
+        });
 }
 
 function togglePlay() {
-    if (!tracks.length) return;
+    if (!tracks.length) return;
 
-    const audio = document.getElementById("audio");
+    if (playing) {
+        audio.pause();
+        playing = false;
+        update();
+    } else {
+        if (!audio.src) {
+            audio.src = tracks[current].url;
+        }
 
-    if (playing) {
-        audio.pause();
-        playing = false;
-    } else {
-        if (!audio.src) audio.src = tracks[current].url;
-        audio.play();
-        playing = true;
-    }
-
-    update();
+        audio.play()
+            .then(() => {
+                playing = true;
+                update();
+            })
+            .catch(() => {
+                playing = false;
+                update();
+            });
+    }
 }
 
 function nextTrack() {
-    if (tracks.length) selectTrack((current + 1) % tracks.length);
+    if (tracks.length) {
+        selectTrack((current + 1) % tracks.length);
+    }
 }
 
 function previousTrack() {
-    if (tracks.length) selectTrack((current - 1 + tracks.length) % tracks.length);
+    if (tracks.length) {
+        selectTrack((current - 1 + tracks.length) % tracks.length);
+    }
 }
 
-document.getElementById("audio").addEventListener("ended", nextTrack);
+progress.addEventListener("input", () => {
+    if (audio.duration) {
+        audio.currentTime =
+            (progress.value / 100) * audio.duration;
+        updateProgress();
+    }
+});
+
+volume.addEventListener("input", () => {
+    audio.volume = Number(volume.value);
+});
+
+audio.volume = Number(volume.value);
+
+audio.addEventListener("timeupdate", updateProgress);
+
+audio.addEventListener("loadedmetadata", () => {
+    document.getElementById("duration").textContent =
+        formatTime(audio.duration);
+});
+
+audio.addEventListener("play", () => {
+    playing = true;
+    updatePlayIcon();
+    render();
+});
+
+audio.addEventListener("pause", () => {
+    playing = false;
+    updatePlayIcon();
+    render();
+});
+
+audio.addEventListener("ended", nextTrack);
+
 render();
+updatePlayIcon();
+
 </script>
 
 </body>
